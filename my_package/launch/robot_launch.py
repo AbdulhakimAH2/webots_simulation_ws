@@ -1,5 +1,6 @@
 import os
 import launch
+from launch_ros.actions import Node
 from launch import LaunchDescription
 from ament_index_python.packages import get_package_share_directory
 from webots_ros2_driver.webots_launcher import WebotsLauncher
@@ -20,10 +21,17 @@ def generate_launch_description():
             {'robot_description': robot_description_path},
         ]
     )
+    lidar_tf = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        arguments=['0', '0', '0.06', '0', '0', '0', 'base_link', 'lidar']
+    )
+
 
     return LaunchDescription([
         webots,
         my_robot_driver,
+        lidar_tf,
         launch.actions.RegisterEventHandler(
             event_handler=launch.event_handlers.OnProcessExit(
                 target_action=webots,
