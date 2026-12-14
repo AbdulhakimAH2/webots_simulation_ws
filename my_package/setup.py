@@ -7,6 +7,7 @@ data_files.append(('share/' + package_name + '/launch', ['launch/robot_launch.py
 data_files.append(('share/' + package_name + '/worlds', ['worlds/my_world.wbt']))
 data_files.append(('share/' + package_name + '/resource', ['resource/my_robot.urdf']))
 data_files.append(('share/' + package_name, ['package.xml']))
+data_files.append(('share/' + package_name, ['display.rviz']))
 
 setup(
     name=package_name,
@@ -23,6 +24,8 @@ setup(
     entry_points={
         'console_scripts': [
             'my_robot_driver = my_package.my_robot_driver:main',
+            'obstacle_avoider = my_package.obstacle_avoider:main',
+            'simple_mapper = my_package.simple_mapper:main',
         ],
     },
 )

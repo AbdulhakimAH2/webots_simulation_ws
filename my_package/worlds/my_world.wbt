@@ -1,14 +1,15 @@
-#VRML_SIM R2025a utf8
+#VRML_SIM R2027a utf8
 
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2022b/projects/objects/backgrounds/protos/TexturedBackground.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2022b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2022b/projects/objects/floors/protos/CircleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/balls/protos/FifaSoccerBall.proto"
 
 WorldInfo {
 }
 Viewpoint {
-  orientation -0.6498028463251343 0.07887782594960951 0.7559990406615718 2.9585678907566955
-  position 0.17680389512246567 0.06376590590703103 0.5286005990365932
+  orientation -0.10977797746373386 0.002427216975416077 0.99395317006473 3.0976466494463235
+  position 3.177697393850263 -0.2237057686787959 0.9804012863274711
   follow "my_robot"
 }
 TexturedBackground {
@@ -17,9 +18,27 @@ TexturedBackgroundLight {
 }
 CircleArena {
 }
+FifaSoccerBall {
+  translation -0.602347 -0.23 0.654677
+  rotation 0 0.9999999999999999 0 -2.6179953071795863
+  name "fifa soccer ball(2)"
+  size 1
+}
 Robot {
-  rotation 0 0 1 0.261799
+  translation -0.042235 -0.0289777 0.01
+  rotation -0.0011265794667070425 0.004204458009720652 0.9999905266309025 -5.307179586466759e-06
   children [
+    Lidar {
+      translation 0 0 0.08
+      children [
+        Shape {
+          geometry Box {
+            size 0.03 0.03 0.03
+          }
+        }
+      ]
+      numberOfLayers 1
+    }
     Gyro {
       translation 0 0 0.05
       rotation 1 0 0 0
@@ -37,12 +56,16 @@ Robot {
         anchor 0 0 0.025
       }
       device [
+        PositionSensor {
+          name "left wheel sensor"
+        }
         RotationalMotor {
           name "left wheel motor"
         }
       ]
       endPoint Solid {
-        translation 0 0.045 0.025
+        translation 0 0.044999999999999915 0.025
+        rotation 0 1 0 0
         children [
           DEF WHEEL Pose {
             rotation 1 0 0 1.5707996938995747
@@ -73,12 +96,16 @@ Robot {
         anchor 0 0 0.025
       }
       device [
+        PositionSensor {
+          name "right wheel sensor"
+        }
         RotationalMotor {
           name "right wheel motor"
         }
       ]
       endPoint Solid {
-        translation 0 -0.045 0.025
+        translation 0 -0.044999999999999984 0.025
+        rotation 0 1 0 0
         children [
           USE WHEEL
         ]
@@ -160,4 +187,21 @@ Robot {
   physics Physics {
   }
   controller "<extern>"
+}
+FifaSoccerBall {
+  translation 0.343768 0.23 0.205227
+  rotation 0 1 0 -0.261795307179586
+  size 1
+}
+FifaSoccerBall {
+  translation 0.147665 -0.336065 0.227238
+  rotation -0.8968090211727645 -0.3714700087700356 0.24029900567321935 2.94318
+  name "fifa soccer ball(1)"
+  size 1
+}
+FifaSoccerBall {
+  translation 0.645725 -0.0744388 0.170623
+  rotation 0.4706359012789531 0.33765092917401085 -0.8151648290102284 2.75653
+  name "fifa soccer ball(3)"
+  size 1
 }
